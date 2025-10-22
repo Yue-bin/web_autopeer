@@ -6,7 +6,7 @@ import (
 	"github.com/google/uuid"
 )
 
-// peer信息
+// 对端的peer信息
 type PeerInfo struct {
 	UUID          uuid.UUID  `json:"uuid" gorm:"type:uuid;primaryKey"`
 	Name          string     `json:"name" gorm:"not null"`
@@ -32,11 +32,23 @@ func ExamplePeerInfo() *PeerInfo {
 	}
 }
 
-// 用于兼容monap的peer信息
-// 后面准备直接在这个项目中实现monap的相关功能
-type PeerInfoMonap struct {
-	EndPoint  string     `json:"Endpoint"`
-	PublicKey string     `json:"PublicKey"`
-	ASN       uint32     `json:"ASN"`
-	IP        netip.Addr `json:"IP"`
+// 本地信息
+type LocalInfo struct {
+	Name          string     `json:"name" gorm:"not null"`
+	TunnelAddress netip.Addr `json:"tunnel_addr" gorm:"not null"` // dn11内的标准做法是使用/32的单ip作为隧道地址，且仅将隧道用于点对点通信
+	ASN           uint32     `json:"asn" gorm:"not null"`
+	PublicKey     string     `json:"public_key" gorm:"not null"`
+	EndPoint      string     `json:"end_point" gorm:"not null"`
+	IFName        string     `json:"if_name" gorm:"-:all"` // 接口名
+	PrivateKey    string     `json:"private_key" gorm:"-:all"`
+	ListenPort    uint16     `json:"listen_port" gorm:"-:all"`
+	FireWallMark  string     `json:"firewall_mark" gorm:"-:all"` // 防火墙标记，非数据库字段
+	KeepAlive     uint16     `json:"keep_alive" gorm:"-:all"`
+	MTU           uint8      `json:"mtu" gorm:"-:all"`
+}
+
+// 渲染用信息
+type RenderInfo struct {
+	Peer  PeerInfo
+	Local LocalInfo
 }
