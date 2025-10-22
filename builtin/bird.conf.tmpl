@@ -1,0 +1,3 @@
+protocol bgp {{.Name}} from BGP_peers {
+    neighbor {{.PeerIP}}%{{.IFName}} as {{.ASN}};
+}

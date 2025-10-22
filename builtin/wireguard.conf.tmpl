@@ -1,0 +1,18 @@
+[Interface]
+PrivateKey = {{.PrivateKey}}
+ListenPort = {{.Port}}
+PostUp = /sbin/ip addr add dev %i {{.LocalIP}}/32 peer {{.PeerIP}}/32
+{{- if .FwMark}}
+PostUp = wg set %i fwmark {{.FwMark}}
+{{- end}}
+Table = off
+MTU = {{.MTU}}
+[Peer]
+{{- if .Endpoint}}
+Endpoint = {{.Endpoint}}
+{{- end}}
+PublicKey = {{.PublicKey}}
+AllowedIPs = 10.0.0.0/8,100.64.0.0/10,172.16.0.0/12,192.168.0.0/16
+{{- if .Keepalive}}
+PersistentKeepalive = {{.Keepalive}}
+{{- end}}
